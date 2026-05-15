@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Creative Expansion Plan - Daywise</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --panel: #ffffff;
+    --panel-2: #f0f2f5;
+    --border: #e3e6eb;
+    --text: #172b4d;
+    --muted: #6b778c;
+    --accent: #5b8def;
+    --accent-2: #4f46e5;
+    --danger: #de350b;
+    --shadow: 0 1px 2px rgba(9, 30, 66, 0.08), 0 0 1px rgba(9, 30, 66, 0.12);
+    --shadow-lg: 0 8px 24px rgba(9, 30, 66, 0.18);
+    --radius: 10px;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #ffffff;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* Soft orange Claude-style glow at center bottom */
+  body::before {
+    content: ""; position: fixed; left: 50%; bottom: -20%;
+    transform: translateX(-50%);
+    width: 90vw; height: 80vh;
+    background: radial-gradient(ellipse at center, rgba(217, 119, 87, 0.35) 0%, rgba(232, 158, 105, 0.18) 35%, rgba(255,255,255,0) 70%);
+    pointer-events: none; z-index: 0; filter: blur(20px);
+  }
+  .topbar, .main { position: relative; z-index: 1; }
+  /* Top bar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(217, 119, 87, 0.18);
+    color: var(--text);
+    position: sticky; top: 0; z-index: 50;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); }
+  .brand-logo {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #d97757 0%, #c2410c 100%);
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tabs { display: flex; gap: 6px; flex: 1; justify-content: center; }
+  .tab {
+    padding: 8px 16px; border-radius: 8px; cursor: pointer;
+    color: var(--muted); font-weight: 500; font-size: 14px;
+    user-select: none; transition: all 0.15s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tab:hover { background: rgba(217, 119, 87, 0.08); color: var(--text); }
+  .tab.active { background: rgba(217, 119, 87, 0.14); color: #c2410c; }
+  .tab-badge {
+    background: rgba(217, 119, 87, 0.2); color: #c2410c;
+    border-radius: 10px; padding: 1px 7px; font-size: 11px; font-weight: 600;
+  }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .cloud-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--muted); font-weight: 600;
+    padding: 5px 10px; border-radius: 6px;
+    background: rgba(9,30,66,0.04);
+    user-select: none;
+  }
+  .cloud-status::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: #d1d5db; transition: all 0.2s;
+  }
+  .cloud-status.connected { color: #047857; background: rgba(34,197,94,0.1); }
+  .cloud-status.connected::before {
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34,197,94,0.18);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(34,197,94,0.18); }
+    50% { box-shadow: 0 0 0 5px rgba(34,197,94,0.08); }
+  }
+  .btn {
+    border: none; cursor: pointer; font-weight: 500;
+    padding: 8px 14px; border-radius: 8px; font-size: 13px;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: linear-gradient(135deg, #d97757 0%, #c2410c 100%); color: #fff; box-shadow: 0 2px 6px rgba(194, 65, 12, 0.25); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(194, 65, 12, 0.35); }
+  .btn-ghost { background: rgba(217, 119, 87, 0.1); color: #c2410c; }
+  .btn-ghost:hover { background: rgba(217, 119, 87, 0.18); }
+  .btn-sm { padding: 4px 10px; font-size: 12px; }
+  .btn-neutral { background: var(--panel-2); color: var(--text); }
+  .btn-neutral:hover { background: var(--border); }
+  .btn-danger { background: #ffebe6; color: var(--danger); }
+  .btn-danger:hover { background: #ffd6d0; }
+
+  /* Notification bell */
+  .bell {
+    position: relative; width: 38px; height: 38px; border-radius: 8px;
+    background: rgba(217, 119, 87, 0.1); cursor: pointer;
+    display: grid; place-items: center; color: #c2410c; font-size: 18px;
+    transition: all 0.15s; border: none;
+  }
+  .bell:hover { background: rgba(217, 119, 87, 0.18); }
+  .bell-badge {
+    position: absolute; top: 4px; right: 4px;
+    background: #ef4444; color: #fff; font-size: 10px; font-weight: 700;
+    border-radius: 10px; padding: 1px 5px; min-width: 16px; text-align: center;
+    display: none;
+  }
+  .bell-badge.show { display: inline-block; }
+  .notif-panel {
+    position: absolute; top: 60px; right: 18px;
+    width: 360px; max-height: 70vh; overflow-y: auto;
+    background: #fff; border-radius: 12px; box-shadow: var(--shadow-lg);
+    display: none; z-index: 80;
+  }
+  .notif-panel.active { display: block; }
+  .notif-header {
+    padding: 14px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .notif-title { font-weight: 700; font-size: 14px; }
+  .notif-section {
+    padding: 10px 16px 4px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--muted); font-weight: 600;
+  }
+  .notif-item {
+    padding: 10px 16px; cursor: pointer; border-bottom: 1px solid var(--panel-2);
+    display: flex; align-items: flex-start; gap: 10px; transition: background 0.12s;
+  }
+  .notif-item:hover { background: var(--panel-2); }
+  .notif-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .notif-body { flex: 1; min-width: 0; }
+  .notif-card-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; word-wrap: break-word; }
+  .notif-meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+  .notif-empty { padding: 30px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+  .notif-footer {
+    padding: 12px 16px; border-top: 1px solid var(--border);
+    display: flex; gap: 6px;
+  }
+  .notif-footer .btn { flex: 1; justify-content: center; }
+
+  /* Main */
+  .main { padding: 20px 24px 40px; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .view-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; color: var(--text); gap: 12px; flex-wrap: wrap;
+  }
+  .view-title { font-size: 22px; font-weight: 700; }
+  .view-subtitle { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  /* Board */
+  .board {
+    display: flex; gap: 14px; overflow-x: auto;
+    padding-bottom: 20px; align-items: flex-start;
+  }
+  .column {
+    background: rgba(255, 248, 244, 0.95);
+    border: 1px solid rgba(217, 119, 87, 0.15);
+    border-radius: var(--radius);
+    width: 300px; min-width: 300px;
+    padding: 10px; max-height: calc(100vh - 180px);
+    display: flex; flex-direction: column;
+    box-shadow: 0 4px 16px rgba(217, 119, 87, 0.08);
+  }
+  .column-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 6px 10px; gap: 8px; user-select: none;
+  }
+  .col-drag-handle {
+    cursor: grab; padding: 2px 4px; margin-right: 2px;
+    color: rgba(9,30,66,0.35); font-size: 14px; line-height: 1;
+    border-radius: 4px; user-select: none;
+    display: inline-flex; align-items: center;
+  }
+  .col-drag-handle:hover { background: rgba(217, 119, 87, 0.12); color: #c2410c; }
+  .col-drag-handle:active { cursor: grabbing; }
+  .column.column-dragging { opacity: 0.4; transform: scale(0.98); }
+  .column.col-drop-target { outline: 3px solid #d97757; outline-offset: -2px; }
+  .column-title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .col-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+  }
+  .col-count {
+    background: rgba(9,30,66,0.08); color: var(--muted);
+    border-radius: 10px; padding: 1px 8px; font-size: 11px; font-weight: 600;
+  }
+  .column-actions { display: flex; gap: 2px; }
+  .icon-btn {
+    background: transparent; border: none; cursor: pointer;
+    width: 26px; height: 26px; border-radius: 4px;
+    display: grid; place-items: center; color: var(--muted);
+    font-size: 14px;
+  }
+  .icon-btn:hover { background: rgba(9,30,66,0.08); color: var(--text); }
+  .cards { flex: 1; overflow-y: auto; padding: 2px; }
+  .cards::-webkit-scrollbar { width: 6px; }
+  .cards::-webkit-scrollbar-thumb { background: rgba(9,30,66,0.15); border-radius: 3px; }
+
+  /* Card */
+  .card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow);
+    cursor: grab;
+    transition: all 0.15s;
+    position: relative;
+    border-left: 3px solid #ef4444; /* priority indicator */
+  }
+  .card[data-priority="P1"] { border-left-color: #f59e0b; }
+  .card[data-priority="P2"] { border-left-color: #22c55e; }
+  .card:hover { box-shadow: 0 4px 10px rgba(9, 30, 66, 0.14); transform: translateY(-1px); }
+  .card.dragging { opacity: 0.4; cursor: grabbing; }
+
+  .card-labels {
+    display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; align-items: center;
+  }
+  .label-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;
+    color: #fff; cursor: pointer;
+  }
+  .add-label-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 18px; padding: 0 6px; border-radius: 4px;
+    background: rgba(9,30,66,0.06); color: var(--muted);
+    font-size: 11px; cursor: pointer; transition: all 0.12s;
+    font-weight: 600;
+  }
+  .add-label-chip:hover { background: rgba(9,30,66,0.12); color: var(--text); }
+
+  .card-title {
+    font-size: 13px; font-weight: 500; line-height: 1.4; margin-bottom: 6px;
+    word-wrap: break-word; border-radius: 4px;
+    padding: 2px 4px; margin-left: -4px; margin-right: -4px;
+    cursor: text; transition: background 0.12s;
+  }
+  .card-title:hover { background: rgba(9,30,66,0.04); }
+  .card-title.editing { background: #fff; outline: 2px solid var(--accent); }
+
+  .card-meta {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    color: var(--muted); font-size: 11px; margin-bottom: 6px;
+  }
+  .meta-chip {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: var(--panel-2); padding: 2px 7px; border-radius: 4px;
+    cursor: pointer; transition: all 0.12s; border: 1px solid transparent;
+  }
+  .meta-chip:hover { background: #e4e7eb; }
+  .meta-chip.editable-empty {
+    background: transparent; border: 1px dashed rgba(9,30,66,0.2);
+    color: var(--muted); opacity: 0.7;
+  }
+  .meta-chip.editable-empty:hover { opacity: 1; background: rgba(9,30,66,0.04); }
+  .meta-chip.due-today { background: #ffe2e2; color: #b91c1c; }
+  .meta-chip.overdue { background: #fecaca; color: #991b1b; font-weight: 600; }
+  .meta-chip.due-soon { background: #ffedd5; color: #9a3412; }
+  .meta-chip.done { background: #d1fae5; color: #065f46; }
+
+  .card-priority {
+    display: flex; gap: 4px; padding-top: 6px;
+    border-top: 1px dashed rgba(9,30,66,0.08);
+  }
+  .pri-pill {
+    flex: 1; text-align: center; padding: 3px 0; border-radius: 4px;
+    font-size: 10px; font-weight: 700; cursor: pointer;
+    background: var(--panel-2); color: var(--muted);
+    transition: all 0.12s; user-select: none;
+  }
+  .pri-pill:hover { background: #e4e7eb; }
+  .pri-pill.active { color: #fff; }
+  .pri-pill.active[data-p="P0"] { background: var(--p0-color, #ef4444); }
+  .pri-pill.active[data-p="P1"] { background: var(--p1-color, #f59e0b); }
+  .pri-pill.active[data-p="P2"] { background: var(--p2-color, #22c55e); }
+
+  .inline-input {
+    background: #fff; border: 1px solid var(--accent); border-radius: 4px;
+    padding: 2px 6px; font-size: 11px; font-family: inherit;
+    width: 110px; outline: none; box-shadow: 0 0 0 2px rgba(91,141,239,0.2);
+  }
+  .inline-input.date { width: 130px; }
+  .inline-select {
+    background: #fff; border: 1px solid var(--accent); border-radius: 4px;
+    padding: 2px 6px; font-size: 11px; font-family: inherit;
+    outline: none; box-shadow: 0 0 0 2px rgba(91,141,239,0.2);
+  }
+
+  .card-actions {
+    display: none; gap: 2px; position: absolute; top: 8px; right: 8px;
+    background: rgba(255,255,255,0.95); border-radius: 4px;
+  }
+  .card:hover .card-actions { display: flex; }
+
+  .add-card {
+    background: transparent; border: 2px dashed rgba(9,30,66,0.15);
+    color: var(--muted); padding: 8px; border-radius: 6px;
+    cursor: pointer; width: 100%; font-size: 13px; font-weight: 500;
+    margin-top: 4px; transition: all 0.15s;
+  }
+  .add-card:hover { background: rgba(9,30,66,0.04); border-color: var(--accent); color: var(--accent); }
+  .add-column {
+    min-width: 280px; width: 280px;
+    background: rgba(217, 119, 87, 0.06);
+    border: 2px dashed rgba(217, 119, 87, 0.35);
+    color: #c2410c; border-radius: var(--radius);
+    cursor: pointer; padding: 12px; font-weight: 500;
+    height: 50px; display: grid; place-items: center;
+    transition: all 0.15s;
+  }
+  .add-column:hover { background: rgba(217, 119, 87, 0.14); }
+
+  /* Popovers */
+  .popover {
+    position: absolute; background: #fff; border-radius: 8px;
+    box-shadow: var(--shadow-lg); padding: 10px;
+    z-index: 200; display: none; min-width: 200px;
+    border: 1px solid var(--border);
+  }
+  .popover.active { display: block; }
+  .popover-header {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--muted); font-weight: 600; margin-bottom: 8px; padding: 0 4px;
+  }
+  .popover-head-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px; padding: 0 4px;
+  }
+  .popover-head-row .popover-header { margin-bottom: 0; padding: 0; }
+  .popover-close { width: 22px; height: 22px; font-size: 12px; }
+  .popover-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .team-actions {
+    display: none; gap: 2px; margin-left: auto;
+  }
+  .team-item:hover .team-actions { display: inline-flex; }
+  .team-item:hover .team-check { display: none; }
+  .team-actions .icon-btn { width: 22px; height: 22px; font-size: 11px; }
+  .team-actions .icon-btn:hover { background: rgba(217, 119, 87, 0.15); color: #c2410c; }
+  .popover .label-pill {
+    display: inline-flex; align-items: center;
+    padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: 600;
+    color: #fff; cursor: pointer; opacity: 0.45; transition: all 0.12s;
+    margin: 2px;
+  }
+  .popover .label-pill.selected { opacity: 1; }
+  .popover .label-pill:hover { opacity: 0.9; }
+  .color-swatch {
+    width: 22px; height: 22px; border-radius: 5px; cursor: pointer;
+    border: 2px solid transparent; transition: all 0.12s;
+  }
+  .color-swatch:hover { transform: scale(1.1); }
+  .color-swatch.selected { border-color: var(--text); transform: scale(1.1); }
+  .popover-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+
+  /* Inbox */
+  .inbox-shell {
+    background: rgba(255,255,255,0.97); border-radius: 12px;
+    box-shadow: var(--shadow-lg); padding: 18px;
+    max-width: 880px; margin: 0 auto;
+  }
+  .inbox-input-row { display: flex; gap: 8px; margin-bottom: 18px; }
+  .inbox-input {
+    flex: 1; padding: 12px 14px; border-radius: 8px;
+    border: 1px solid var(--border); font-size: 14px;
+    background: var(--panel-2); transition: all 0.15s;
+  }
+  .inbox-input:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(91,141,239,0.2); }
+  .inbox-list { display: flex; flex-direction: column; gap: 6px; }
+  .inbox-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px; background: var(--panel-2);
+  }
+  .inbox-item:hover { background: #e9ecf1; }
+  .inbox-item-text { flex: 1; font-size: 14px; }
+  .inbox-item .meta-chip { background: #fff; }
+  .inbox-empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+  .inbox-empty-icon { font-size: 48px; margin-bottom: 10px; opacity: 0.4; }
+
+  /* Planner — month calendar */
+  .planner-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    background: rgba(217, 119, 87, 0.08);
+    padding: 6px; border-radius: 10px;
+    border: 1px solid rgba(217, 119, 87, 0.18);
+  }
+  .month-head {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--muted); font-weight: 700;
+    padding: 6px 8px; text-align: left;
+  }
+  .month-cell {
+    background: #fffaf6;
+    border: 1px solid rgba(217, 119, 87, 0.12);
+    border-radius: 6px;
+    min-height: 110px;
+    padding: 6px 6px 4px;
+    display: flex; flex-direction: column;
+    cursor: pointer; transition: background 0.12s;
+    overflow: hidden;
+  }
+  .month-cell:hover { background: #fff5ed; }
+  .month-cell.other-month { opacity: 0.45; background: #fdfbf9; }
+  .month-cell.today { box-shadow: 0 0 0 2px #d97757; background: #fff4ec; }
+  .month-cell.past { background: #fafafa; }
+  .month-day-num {
+    font-size: 12px; font-weight: 700; color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 22px; padding: 1px 4px; border-radius: 6px;
+    align-self: flex-start;
+  }
+  .month-cell.today .month-day-num { background: #d97757; color: #fff; }
+  .month-events { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; overflow: hidden; }
+  .month-event {
+    font-size: 11px; line-height: 1.3;
+    padding: 2px 6px; border-radius: 3px;
+    background: #fff; color: var(--text);
+    cursor: grab; border-left: 3px solid #ef4444;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 1px 2px rgba(9,30,66,0.06);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .month-event:hover { transform: translateX(2px); box-shadow: 0 2px 6px rgba(9,30,66,0.12); }
+  .month-event.dragging { opacity: 0.4; cursor: grabbing; }
+  .month-event[data-priority="P1"] { border-left-color: #f59e0b; }
+  .month-event[data-priority="P2"] { border-left-color: #22c55e; }
+  .month-event.published { background: #d1fae5; color: #065f46; text-decoration: line-through; opacity: 0.7; }
+  .month-more {
+    font-size: 10px; color: var(--muted); padding: 1px 6px; cursor: pointer;
+  }
+  .month-more:hover { color: #c2410c; }
+  .planner-nav { display: flex; align-items: center; gap: 8px; color: var(--text); }
+  .planner-week-label { font-weight: 700; font-size: 15px; min-width: 200px; text-align: center; color: var(--text); }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(9, 30, 66, 0.6);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 20px;
+  }
+  .modal-bg.active { display: flex; }
+  .modal {
+    background: #fff; border-radius: 12px;
+    width: 600px; max-width: 100%; max-height: 92vh; overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal-header {
+    padding: 18px 22px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-title { font-size: 16px; font-weight: 700; }
+  .modal-body { padding: 18px 22px; }
+  .modal-footer {
+    padding: 14px 22px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; gap: 8px;
+  }
+  .form-row { margin-bottom: 14px; }
+  .form-label {
+    display: block; font-size: 11px; font-weight: 700; color: var(--muted);
+    margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .form-row input[type=text], .form-row input[type=date], .form-row textarea, .form-row select {
+    width: 100%; padding: 10px 12px; border-radius: 6px;
+    border: 1px solid var(--border); font-size: 14px;
+    background: var(--panel-2); font-family: inherit;
+  }
+  .form-row textarea { resize: vertical; min-height: 90px; font-family: inherit; }
+  .form-row textarea.script { min-height: 140px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+  .form-row input:focus, .form-row textarea:focus, .form-row select:focus {
+    outline: none; border-color: var(--accent); background: #fff;
+  }
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .picker-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .picker-pill {
+    padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    color: #fff; cursor: pointer; opacity: 0.5; transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .picker-pill.selected { opacity: 1; transform: scale(1.05); }
+  .picker-pill .palette-btn {
+    width: 14px; height: 14px; border-radius: 3px;
+    background: rgba(255,255,255,0.3); cursor: pointer;
+    display: grid; place-items: center; font-size: 10px;
+  }
+  .picker-pill .palette-btn:hover { background: rgba(255,255,255,0.5); }
+
+  .priority-pick { display: flex; gap: 8px; }
+  .priority-pick .pri-opt {
+    flex: 1; padding: 10px; border-radius: 6px; cursor: pointer;
+    text-align: center; font-weight: 700; font-size: 13px;
+    background: var(--panel-2); color: var(--muted);
+    border: 2px solid transparent; transition: all 0.12s;
+    position: relative;
+  }
+  .priority-pick .pri-opt:hover { background: #e4e7eb; }
+  .priority-pick .pri-opt.selected { color: #fff; }
+  .priority-pick .pri-opt.selected[data-p="P0"] { background: var(--p0-color, #ef4444); border-color: var(--p0-color, #ef4444); }
+  .priority-pick .pri-opt.selected[data-p="P1"] { background: var(--p1-color, #f59e0b); border-color: var(--p1-color, #f59e0b); }
+  .priority-pick .pri-opt.selected[data-p="P2"] { background: var(--p2-color, #22c55e); border-color: var(--p2-color, #22c55e); }
+  .pri-opt .palette-mini {
+    position: absolute; top: 2px; right: 4px; font-size: 11px;
+    opacity: 0.6; cursor: pointer;
+  }
+  .pri-opt .palette-mini:hover { opacity: 1; }
+
+  /* Menu */
+  .menu {
+    position: absolute; background: #fff; border-radius: 8px;
+    box-shadow: var(--shadow-lg); padding: 6px;
+    z-index: 200; min-width: 220px; display: none;
+  }
+  .menu.active { display: block; }
+  .menu-item {
+    padding: 8px 12px; cursor: pointer; border-radius: 4px;
+    font-size: 13px; display: flex; align-items: center; gap: 8px;
+  }
+  .menu-item:hover { background: var(--panel-2); }
+  .menu-divider { height: 1px; background: var(--border); margin: 4px 0; }
+  .menu-header {
+    padding: 6px 12px; font-size: 11px; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; letter-spacing: 0.5px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1f2937; color: #fff; padding: 10px 18px; border-radius: 8px;
+    font-size: 13px; opacity: 0; transition: all 0.25s; pointer-events: none;
+    z-index: 300; box-shadow: var(--shadow-lg);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 1100px) { .planner-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  @media (max-width: 700px) {
+    .planner-grid { grid-template-columns: 1fr; }
+    .tabs { gap: 2px; flex: 0 0 auto; }
+    .tab { padding: 6px 10px; font-size: 13px; }
+    .topbar { padding: 10px 14px; }
+    .brand span:not(.brand-logo) { display: none; }
+    .form-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-logo">CE</div>
+    <span>Creative Expansion Plan — Daywise</span>
+  </div>
+  <div class="tabs">
+    <div class="tab active" data-view="inbox">
+      <span>New Ideas</span>
+      <span class="tab-badge" id="inboxCount">0</span>
+    </div>
+    <div class="tab" data-view="boards"><span>Boards</span></div>
+    <div class="tab" data-view="planner"><span>Planner</span></div>
+  </div>
+  <div class="topbar-actions">
+    <div class="cloud-status" id="cloudStatus" title="Connecting…">
+      <span class="cloud-label">Connecting…</span>
+    </div>
+    <button class="bell" id="bellBtn" title="Notifications">
+      🔔
+      <span class="bell-badge" id="bellBadge">0</span>
+    </button>
+    <button class="btn btn-ghost btn-sm" id="exportBtn">Export</button>
+    <button class="btn btn-primary" id="quickAdd">+ Quick Add</button>
+  </div>
+</div>
+
+<!-- Notification panel -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <div class="notif-title">Notifications</div>
+    <button class="icon-btn" id="closeNotif">✕</button>
+  </div>
+  <div id="notifBody"></div>
+  <div class="notif-footer">
+    <button class="btn btn-neutral btn-sm" id="emailDigest">📧 Email digest</button>
+    <button class="btn btn-neutral btn-sm" id="copyDigest">📋 Copy for Slack</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- INBOX / NEW IDEAS -->
+  <div class="view active" id="view-inbox">
+    <div class="view-header">
+      <div>
+        <div class="view-title">New Ideas</div>
+        <div class="view-subtitle">Capture every idea, brief, or to-do. Triage into the board later.</div>
+      </div>
+    </div>
+    <div class="inbox-shell">
+      <div class="inbox-input-row">
+        <input class="inbox-input" id="inboxInput" placeholder="Type an idea and press Enter… e.g., 'ASMR hook for kettle drop'" />
+        <button class="btn btn-primary" id="inboxAdd">Add</button>
+      </div>
+      <div class="inbox-list" id="inboxList"></div>
+    </div>
+  </div>
+
+  <!-- BOARDS -->
+  <div class="view" id="view-boards">
+    <div class="view-header">
+      <div>
+        <div class="view-subtitle">Drag to move. Click any field on a card to edit inline. ✎ opens full details.</div>
+      </div>
+    </div>
+    <div class="board" id="board"></div>
+  </div>
+
+  <!-- PLANNER -->
+  <div class="view" id="view-planner">
+    <div class="view-header">
+      <div>
+        <div class="view-title">Monthly Planner</div>
+        <div class="view-subtitle">Click an empty cell to add a card on that day. Drag any card to reschedule.</div>
+      </div>
+      <div class="planner-nav">
+        <button class="btn btn-ghost btn-sm" id="prevWeek">◀ Prev month</button>
+        <div class="planner-week-label" id="weekLabel">—</div>
+        <button class="btn btn-ghost btn-sm" id="todayBtn">Today</button>
+        <button class="btn btn-ghost btn-sm" id="nextWeek">Next month ▶</button>
+      </div>
+    </div>
+    <div class="planner-grid" id="plannerGrid"></div>
+  </div>
+
+</div>
+
+<!-- Card Modal -->
+<div class="modal-bg" id="cardModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Edit card</div>
+      <button class="icon-btn" id="closeModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label">Title</label>
+        <input type="text" id="cardTitleInput" placeholder="What is this card about?" />
+      </div>
+      <div class="form-row">
+        <label class="form-label">Script</label>
+        <textarea class="script" id="cardScriptInput" placeholder="Paste your full script here…"></textarea>
+      </div>
+      <div class="form-row form-grid-2">
+        <div>
+          <label class="form-label">Assignee</label>
+          <select id="cardAssigneeInput"></select>
+        </div>
+        <div>
+          <label class="form-label">Due date</label>
+          <input type="date" id="cardDueInput" />
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Treatment</label>
+        <textarea id="cardTreatmentInput" placeholder="What visual treatment are we going for? Lighting, framing, props, references…"></textarea>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Content type</label>
+        <div class="picker-row" id="labelPicker"></div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Status</label>
+        <div class="picker-row" id="statusPicker"></div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Ad hypothesis</label>
+        <textarea id="cardHypothesisInput" placeholder="What are we testing? Audience, pain point, expected lift…"></textarea>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Priority</label>
+        <div class="priority-pick" id="priorityPicker">
+          <div class="pri-opt" data-p="P0">P0</div>
+          <div class="pri-opt" data-p="P1">P1</div>
+          <div class="pri-opt" data-p="P2">P2</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="deleteCardBtn">Delete</button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-neutral" id="cancelModal">Cancel</button>
+        <button class="btn btn-primary" id="saveCardBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating popovers -->
+<div class="menu" id="carryMenu"></div>
+<div class="popover" id="labelPopover"></div>
+<div class="popover" id="assigneePopover"></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ============================================================
+   CONSTANTS
+============================================================ */
+const STORAGE_KEY = 'creativeExpansionPlan.v2';
+/* Supabase config — safe to embed; security is enforced via RLS in the DB */
+const SUPABASE_URL = 'https://oxiufwgccetuggdcblrn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable__a6PUBBycChaE0K1_PjcrQ_UxQI7XaQ';
+const BOARD_ID = 'main';
+const CLIENT_ID = 'c_' + Math.random().toString(36).slice(2, 10);
+const sb = (window.supabase && SUPABASE_URL && SUPABASE_KEY)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+const DEFAULT_ASSIGNEES = ['Yashna', 'Shreya', 'Devansh', 'Utsav', 'Agency', 'Rohit', 'Anish'];
+const DEFAULT_LABELS = [
+  { id: 'new_script',  name: 'New Script',  color: '#3b82f6' },
+  { id: 'hook_change', name: 'Hook Change', color: '#f59e0b' },
+  { id: 'asmr',        name: 'ASMR',        color: '#8b5cf6' },
+  { id: 'new_creator', name: 'New Creator', color: '#10b981' }
+];
+const DEFAULT_COLUMNS = [
+  { id: 'ideas',         title: 'Ideas',         color: '#f97316' }, // orange
+  { id: 'writing',       title: 'Writing',       color: '#fbbf24' }, // yellow
+  { id: 'in_production', title: 'In Production', color: '#3b82f6' }, // blue
+  { id: 'produced',      title: 'Produced',      color: '#86efac' }, // light green
+  { id: 'published',     title: 'Published',     color: '#22c55e' }  // green
+];
+const DEFAULT_PRIORITY_COLORS = { P0: '#ef4444', P1: '#f59e0b', P2: '#22c55e' };
+const COLOR_PALETTE = [
+  '#ef4444','#f97316','#f59e0b','#fbbf24','#facc15','#84cc16','#22c55e','#10b981',
+  '#14b8a6','#06b6d4','#0ea5e9','#3b82f6','#6366f1','#8b5cf6','#a855f7','#d946ef',
+  '#ec4899','#f43f5e','#86efac','#fda4af','#64748b','#1f2937','#9ca3af','#fb923c'
+];
+
+function id() { return 'c_' + Math.random().toString(36).slice(2, 10); }
+function dateStr(offsetDays) {
+  const d = new Date(); d.setDate(d.getDate() + offsetDays);
+  return d.toISOString().slice(0,10);
+}
+
+/* ============================================================
+   STATE
+============================================================ */
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      // Ensure all keys exist
+      s.labels = s.labels || DEFAULT_LABELS.slice();
+      s.columns = s.columns || DEFAULT_COLUMNS.slice();
+      s.priorityColors = s.priorityColors || { ...DEFAULT_PRIORITY_COLORS };
+      s.team = s.team || DEFAULT_ASSIGNEES.slice();
+      s.cards = s.cards || [];
+      s.inbox = s.inbox || [];
+      return s;
+    }
+  } catch (e) {}
+  return seedState();
+}
+
+function seedState() {
+  const cols = DEFAULT_COLUMNS.slice();
+  return {
+    labels: DEFAULT_LABELS.slice(),
+    columns: cols,
+    team: DEFAULT_ASSIGNEES.slice(),
+    priorityColors: { ...DEFAULT_PRIORITY_COLORS },
+    inbox: [
+      { id: id(), text: 'ASMR hook: kettle pour for masala chai brand', created: Date.now() },
+      { id: id(), text: 'New creator outreach: micro-influencer pool for skincare', created: Date.now() }
+    ],
+    cards: [
+      { id: id(), title: 'Hook test: 3 sec curiosity gap variant',
+        script: '', treatment: '', hypothesis: 'Sharper hook in first 3s lifts CTR for cold audience.',
+        column: 'writing', labels: ['hook_change'], assignee: 'Yashna', due: dateStr(0),
+        priority: 'P0', created: Date.now() },
+      { id: id(), title: 'ASMR — product unbox + slow pour',
+        script: '', treatment: 'Low light, top-down macro, no music, only foley.', hypothesis: '',
+        column: 'ideas', labels: ['asmr','new_script'], assignee: 'Shreya', due: dateStr(2),
+        priority: 'P1', created: Date.now() },
+      { id: id(), title: 'New creator: Devansh on-camera test',
+        script: '', treatment: '', hypothesis: 'Younger face + Hinglish script broadens reach.',
+        column: 'in_production', labels: ['new_creator'], assignee: 'Devansh', due: dateStr(-1),
+        priority: 'P0', created: Date.now() },
+      { id: id(), title: 'Hook swap on top ad — punchier opener',
+        script: '', treatment: '', hypothesis: '',
+        column: 'produced', labels: ['hook_change'], assignee: 'Agency', due: dateStr(3),
+        priority: 'P2', created: Date.now() },
+      { id: id(), title: 'Published last week — recap script v2',
+        script: '', treatment: '', hypothesis: '',
+        column: 'published', labels: ['new_script'], assignee: 'Rohit', due: dateStr(-5),
+        priority: 'P2', created: Date.now() }
+    ]
+  };
+}
+
+let state = loadState();
+let currentView = 'inbox';
+let editingCardId = null;
+let plannerWeekOffset = 0;
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  applyPriorityCSSVars();
+  scheduleCloudPush();
+}
+
+/* ============================================================
+   CLOUD SYNC (Supabase)
+============================================================ */
+let cloudConnected = false;
+let pushTimer = null;
+let suppressEcho = false;
+
+function mergeWithDefaults(s) {
+  if (!s || typeof s !== 'object') return null;
+  return {
+    labels: Array.isArray(s.labels) && s.labels.length ? s.labels : DEFAULT_LABELS.slice(),
+    columns: Array.isArray(s.columns) && s.columns.length ? s.columns : DEFAULT_COLUMNS.slice(),
+    team: Array.isArray(s.team) ? s.team : DEFAULT_ASSIGNEES.slice(),
+    priorityColors: s.priorityColors || { ...DEFAULT_PRIORITY_COLORS },
+    cards: Array.isArray(s.cards) ? s.cards : [],
+    inbox: Array.isArray(s.inbox) ? s.inbox : []
+  };
+}
+
+function setConnectionIndicator(connected, msg) {
+  cloudConnected = connected;
+  const el = document.getElementById('cloudStatus');
+  if (!el) return;
+  el.classList.toggle('connected', connected);
+  el.querySelector('.cloud-label').textContent = connected ? 'Live' : 'Offline';
+  if (msg) el.title = msg;
+  else el.title = connected ? 'Live sync — your team sees changes in real time' : 'Offline — using your local copy';
+}
+
+async function loadFromCloud() {
+  if (!sb) { setConnectionIndicator(false, 'Supabase client not loaded'); return; }
+  try {
+    const { data, error } = await sb
+      .from('boards')
+      .select('state, client_id, updated_at')
+      .eq('id', BOARD_ID)
+      .maybeSingle();
+    if (error) throw error;
+    if (data && data.state && Object.keys(data.state).length > 0) {
+      const merged = mergeWithDefaults(data.state);
+      if (merged) {
+        state = merged;
+        applyPriorityCSSVars();
+        renderAll();
+      }
+    } else {
+      // No cloud row yet — seed with current local state
+      await pushToCloud(true);
+    }
+    setConnectionIndicator(true);
+  } catch (e) {
+    console.warn('Cloud load failed, using local state', e);
+    setConnectionIndicator(false, 'Could not reach Supabase — using local data');
+  }
+}
+
+async function pushToCloud(initial = false) {
+  if (!sb) return;
+  try {
+    suppressEcho = true;
+    const { error } = await sb
+      .from('boards')
+      .upsert({
+        id: BOARD_ID,
+        state,
+        client_id: CLIENT_ID,
+        updated_at: new Date().toISOString()
+      });
+    if (error) throw error;
+    setConnectionIndicator(true);
+  } catch (e) {
+    console.warn('Cloud push failed', e);
+    setConnectionIndicator(false, 'Push failed — will retry on next change');
+  } finally {
+    // Allow remote echoes after a short delay so our own write doesn't loop
+    setTimeout(() => { suppressEcho = false; }, 250);
+  }
+}
+
+function scheduleCloudPush() {
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => pushToCloud(false), 400);
+}
+
+function subscribeToCloud() {
+  if (!sb) return;
+  sb.channel('board-' + BOARD_ID)
+    .on('postgres_changes',
+      { event: '*', schema: 'public', table: 'boards', filter: `id=eq.${BOARD_ID}` },
+      (payload) => {
+        const row = payload.new;
+        if (!row || !row.state) return;
+        if (row.client_id === CLIENT_ID) return;   // ignore our own write echoing back
+        if (suppressEcho) return;
+        const merged = mergeWithDefaults(row.state);
+        if (!merged) return;
+        state = merged;
+        applyPriorityCSSVars();
+        renderAll();
+        toast('Updated by teammate');
+      }
+    )
+    .subscribe((status) => {
+      if (status === 'SUBSCRIBED') setConnectionIndicator(true);
+      if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+        setConnectionIndicator(false, 'Realtime channel disconnected');
+      }
+    });
+}
+function applyPriorityCSSVars() {
+  const root = document.documentElement;
+  root.style.setProperty('--p0-color', state.priorityColors.P0);
+  root.style.setProperty('--p1-color', state.priorityColors.P1);
+  root.style.setProperty('--p2-color', state.priorityColors.P2);
+}
+applyPriorityCSSVars();
+
+/* ============================================================
+   HELPERS
+============================================================ */
+function $(s, root=document) { return root.querySelector(s); }
+function $$(s, root=document) { return [...root.querySelectorAll(s)]; }
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatDate(s) {
+  if (!s) return '';
+  const d = new Date(s);
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+function assigneeEmoji(name) {
+  return name === 'Agency' ? '💼' : '👤';
+}
+function priorityRank(p) { return p === 'P0' ? 0 : p === 'P1' ? 1 : p === 'P2' ? 2 : 3; }
+function byPriorityThenDue(a, b) {
+  const pa = priorityRank(a.priority || 'P0');
+  const pb = priorityRank(b.priority || 'P0');
+  if (pa !== pb) return pa - pb;
+  // Tie-break: earlier due date first; cards without a due date go after dated ones
+  const da = a.due ? new Date(a.due).getTime() : Infinity;
+  const db = b.due ? new Date(b.due).getTime() : Infinity;
+  if (da !== db) return da - db;
+  return (a.created || 0) - (b.created || 0);
+}
+function timeAgo(ts) {
+  const diff = (Date.now() - ts) / 1000;
+  if (diff < 60) return 'just now';
+  if (diff < 3600) return `${Math.floor(diff/60)}m`;
+  if (diff < 86400) return `${Math.floor(diff/3600)}h`;
+  return `${Math.floor(diff/86400)}d`;
+}
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+/* ============================================================
+   RENDER
+============================================================ */
+function renderAll() {
+  $('#inboxCount').textContent = state.inbox.length;
+  renderInbox();
+  renderBoard();
+  renderPlanner();
+  refreshNotifBadge();
+}
+
+/* INBOX */
+function renderInbox() {
+  const list = $('#inboxList');
+  if (!state.inbox.length) {
+    list.innerHTML = `
+      <div class="inbox-empty">
+        <div class="inbox-empty-icon">💭</div>
+        <div>No new ideas yet. Capture them as they come.</div>
+      </div>`;
+    return;
+  }
+  list.innerHTML = state.inbox.map(item => `
+    <div class="inbox-item" data-id="${item.id}">
+      <div class="inbox-item-text">${escapeHtml(item.text)}</div>
+      <span class="meta-chip">${timeAgo(item.created)}</span>
+      <button class="btn btn-sm btn-primary" data-action="promote">Promote to Board →</button>
+      <button class="icon-btn" data-action="remove" title="Delete">✕</button>
+    </div>
+  `).join('');
+}
+
+/* BOARD */
+function renderBoard() {
+  const board = $('#board');
+  board.innerHTML = '';
+  for (const col of state.columns) {
+    const cards = state.cards
+      .filter(c => c.column === col.id)
+      .sort(byPriorityThenDue);
+    const colEl = document.createElement('div');
+    colEl.className = 'column';
+    colEl.dataset.colId = col.id;
+    colEl.draggable = false;
+    colEl.innerHTML = `
+      <div class="column-header">
+        <div class="column-title">
+          <span class="col-drag-handle" title="Drag to reorder">⋮⋮</span>
+          <span class="col-dot" style="background:${col.color}"></span>
+          <span>${escapeHtml(col.title)}</span>
+          <span class="col-count">${cards.length}</span>
+        </div>
+        <div class="column-actions">
+          <button class="icon-btn" data-action="rename-col" title="Rename">✎</button>
+          ${state.columns.length > 1 ? `<button class="icon-btn" data-action="delete-col" title="Delete column">🗑</button>` : ''}
+        </div>
+      </div>
+      <div class="cards" data-col-id="${col.id}">
+        ${cards.map(cardHtml).join('')}
+      </div>
+      <button class="add-card" data-action="add-card">+ Add card</button>
+    `;
+    board.appendChild(colEl);
+  }
+  const addCol = document.createElement('div');
+  addCol.className = 'add-column';
+  addCol.textContent = '+ Add column';
+  addCol.id = 'addColumn';
+  board.appendChild(addCol);
+  attachBoardDnD();
+  attachColumnDnD();
+}
+
+function cardHtml(c) {
+  const lblHtml = (c.labels || []).map(lid => {
+    const l = state.labels.find(x => x.id === lid);
+    return l ? `<span class="label-tag" style="background:${l.color}" title="${escapeHtml(l.name)}">${escapeHtml(l.name)}</span>` : '';
+  }).join('');
+  const dueInfo = renderDue(c.due, c.column);
+  const assigneeChip = c.assignee
+    ? `<span class="meta-chip" data-inline="assignee">${assigneeEmoji(c.assignee)} ${escapeHtml(c.assignee)}</span>`
+    : `<span class="meta-chip editable-empty" data-inline="assignee">+ assignee</span>`;
+  const priority = c.priority || 'P0';
+  return `
+    <div class="card" draggable="true" data-card-id="${c.id}" data-priority="${priority}">
+      <div class="card-labels" data-inline="labels">
+        ${lblHtml}
+        <span class="add-label-chip" data-inline="labels" title="Edit content type">+ type</span>
+      </div>
+      <div class="card-title" data-inline="title">${escapeHtml(c.title)}</div>
+      <div class="card-meta">
+        ${assigneeChip}
+        ${dueInfo}
+      </div>
+      <div class="card-priority" data-inline="priority">
+        <span class="pri-pill ${priority==='P0'?'active':''}" data-p="P0">P0</span>
+        <span class="pri-pill ${priority==='P1'?'active':''}" data-p="P1">P1</span>
+        <span class="pri-pill ${priority==='P2'?'active':''}" data-p="P2">P2</span>
+      </div>
+      <div class="card-actions">
+        <button class="icon-btn" data-action="carry" title="Carry forward">↪</button>
+        <button class="icon-btn" data-action="edit" title="Edit details">✎</button>
+      </div>
+    </div>
+  `;
+}
+
+function dueClassFor(due, columnId) {
+  if (!due) return null;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = new Date(due); d.setHours(0,0,0,0);
+  const diff = Math.round((d - today) / 86400000);
+  if (columnId === 'published') return 'done';
+  if (diff < 0) return 'overdue';
+  if (diff === 0) return 'due-today';
+  if (diff <= 2) return 'due-soon';
+  return '';
+}
+function renderDue(due, columnId) {
+  if (!due) return `<span class="meta-chip editable-empty" data-inline="due">+ due date</span>`;
+  const cls = dueClassFor(due, columnId);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = new Date(due); d.setHours(0,0,0,0);
+  const diff = Math.round((d - today) / 86400000);
+  let label = formatDate(due);
+  let icon = '📅';
+  if (cls === 'done') icon = '✓';
+  else if (cls === 'overdue') { icon = '⚠'; label = `${Math.abs(diff)}d overdue`; }
+  else if (cls === 'due-today') label = 'Today';
+  return `<span class="meta-chip ${cls}" data-inline="due">${icon} ${label}</span>`;
+}
+
+/* PLANNER — month grid */
+function renderPlanner() {
+  const grid = $('#plannerGrid');
+  grid.innerHTML = '';
+  const today = new Date(); today.setHours(0,0,0,0);
+  const baseMonth = new Date(today.getFullYear(), today.getMonth() + plannerWeekOffset, 1);
+  $('#weekLabel').textContent = baseMonth.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+  // Find Monday on or before the 1st of the month
+  const firstDay = baseMonth.getDay(); // 0=Sun, 1=Mon, ...
+  const offset = firstDay === 0 ? -6 : 1 - firstDay;
+  const gridStart = new Date(baseMonth);
+  gridStart.setDate(baseMonth.getDate() + offset);
+
+  // Weekday headers
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(name => {
+    const h = document.createElement('div');
+    h.className = 'month-head';
+    h.textContent = name;
+    grid.appendChild(h);
+  });
+
+  // 6 weeks × 7 days = 42 cells
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(gridStart);
+    d.setDate(gridStart.getDate() + i);
+    d.setHours(0,0,0,0);
+    const ds = d.toISOString().slice(0,10);
+    const isOther = d.getMonth() !== baseMonth.getMonth();
+    const isToday = d.getTime() === today.getTime();
+    const isPast = d.getTime() < today.getTime();
+    const cards = state.cards.filter(c => c.due === ds);
+    const cell = document.createElement('div');
+    cell.className = 'month-cell'
+      + (isOther ? ' other-month' : '')
+      + (isToday ? ' today' : '')
+      + (!isToday && isPast ? ' past' : '');
+    cell.dataset.date = ds;
+    const eventsToShow = cards.slice(0, 4);
+    const overflow = cards.length - eventsToShow.length;
+    cell.innerHTML = `
+      <span class="month-day-num">${d.getDate()}</span>
+      <div class="month-events">
+        ${eventsToShow.map(c => `
+          <div class="month-event ${c.column === 'published' ? 'published' : ''}"
+               draggable="true"
+               data-card-id="${c.id}"
+               data-priority="${c.priority||'P0'}"
+               title="${escapeHtml(c.title)} — ${escapeHtml(c.assignee || 'Unassigned')}">
+            ${escapeHtml(c.title)}
+          </div>
+        `).join('')}
+        ${overflow > 0 ? `<div class="month-more" data-card-id="${cards[eventsToShow.length].id}">+${overflow} more</div>` : ''}
+      </div>
+    `;
+    grid.appendChild(cell);
+  }
+  attachPlannerDnD();
+}
+
+/* ============================================================
+   TABS
+============================================================ */
+$$('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentView = tab.dataset.view;
+    $$('.view').forEach(v => v.classList.remove('active'));
+    $(`#view-${currentView}`).classList.add('active');
+  });
+});
+
+/* ============================================================
+   INBOX
+============================================================ */
+function addInbox(text) {
+  if (!text.trim()) return;
+  state.inbox.unshift({ id: id(), text: text.trim(), created: Date.now() });
+  save(); renderAll();
+}
+$('#inboxAdd').addEventListener('click', () => { addInbox($('#inboxInput').value); $('#inboxInput').value = ''; });
+$('#inboxInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { addInbox($('#inboxInput').value); $('#inboxInput').value = ''; }
+});
+$('#inboxList').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const item = e.target.closest('.inbox-item');
+  if (!item) return;
+  const itemId = item.dataset.id;
+  if (btn.dataset.action === 'remove') {
+    state.inbox = state.inbox.filter(i => i.id !== itemId);
+    save(); renderAll(); toast('Removed from new ideas');
+  } else if (btn.dataset.action === 'promote') {
+    const inboxItem = state.inbox.find(i => i.id === itemId);
+    if (!inboxItem) return;
+    state.cards.push({
+      id: id(), title: inboxItem.text, script: '', treatment: '', hypothesis: '',
+      column: state.columns[0].id, labels: [], assignee: '', due: '',
+      priority: 'P0', created: Date.now()
+    });
+    state.inbox = state.inbox.filter(i => i.id !== itemId);
+    save(); renderAll(); toast(`Promoted to ${state.columns[0].title}`);
+  }
+});
+
+/* ============================================================
+   CARD MODAL
+============================================================ */
+$('#quickAdd').addEventListener('click', () => openCardModal(null));
+
+function openCardModal(cardId, defaults={}) {
+  editingCardId = cardId;
+  const card = cardId ? state.cards.find(c => c.id === cardId) : null;
+  $('#modalTitle').textContent = card ? 'Edit card' : 'New card';
+  $('#cardTitleInput').value = card?.title ?? defaults.title ?? '';
+  $('#cardScriptInput').value = card?.script ?? '';
+  $('#cardTreatmentInput').value = card?.treatment ?? '';
+  $('#cardHypothesisInput').value = card?.hypothesis ?? '';
+  $('#cardDueInput').value = card?.due ?? defaults.due ?? '';
+
+  // Assignee dropdown
+  const sel = $('#cardAssigneeInput');
+  function fillAssigneeOptions(selected) {
+    sel.innerHTML = '<option value="">— Unassigned —</option>' +
+      state.team.map(a => `<option value="${a}"${a === selected ? ' selected' : ''}>${escapeHtml(a)}</option>`).join('') +
+      '<option value="__ADD__">+ Add new member…</option>';
+  }
+  fillAssigneeOptions(card?.assignee ?? '');
+  sel.onchange = () => {
+    if (sel.value === '__ADD__') {
+      const name = prompt('New team member name:');
+      if (name && name.trim()) {
+        const trimmed = name.trim();
+        if (!state.team.includes(trimmed)) {
+          state.team.push(trimmed);
+          save();
+          toast(`Added ${trimmed} to team`);
+        }
+        fillAssigneeOptions(trimmed);
+      } else {
+        fillAssigneeOptions(card?.assignee ?? '');
+      }
+    }
+  };
+
+  // Label picker
+  const lp = $('#labelPicker');
+  lp.innerHTML = state.labels.map(l => `
+    <span class="picker-pill ${(card?.labels||[]).includes(l.id) ? 'selected' : ''}"
+          style="background:${l.color}" data-label="${l.id}">
+      ${escapeHtml(l.name)}
+    </span>
+  `).join('');
+
+  // Status picker
+  const sp = $('#statusPicker');
+  const currentCol = card?.column ?? defaults.column ?? state.columns[0].id;
+  sp.innerHTML = state.columns.map(c => `
+    <span class="picker-pill ${c.id === currentCol ? 'selected' : ''}"
+          style="background:${c.color}" data-status="${c.id}">
+      ${escapeHtml(c.title)}
+    </span>
+  `).join('');
+
+  // Priority picker
+  const priority = card?.priority ?? 'P0';
+  $$('#priorityPicker .pri-opt').forEach(p => {
+    p.classList.toggle('selected', p.dataset.p === priority);
+  });
+
+  $('#deleteCardBtn').style.display = card ? '' : 'none';
+  $('#cardModal').classList.add('active');
+  setTimeout(() => $('#cardTitleInput').focus(), 50);
+}
+
+function closeCardModal() {
+  $('#cardModal').classList.remove('active');
+  editingCardId = null;
+}
+$('#closeModal').addEventListener('click', closeCardModal);
+$('#cancelModal').addEventListener('click', closeCardModal);
+$('#cardModal').addEventListener('click', (e) => {
+  if (e.target.id === 'cardModal') closeCardModal();
+});
+
+// Label picker click — toggle
+$('#labelPicker').addEventListener('click', (e) => {
+  const pill = e.target.closest('.picker-pill');
+  if (pill) pill.classList.toggle('selected');
+});
+// Status picker click — single select
+$('#statusPicker').addEventListener('click', (e) => {
+  const pill = e.target.closest('.picker-pill');
+  if (!pill) return;
+  $$('#statusPicker .picker-pill').forEach(p => p.classList.remove('selected'));
+  pill.classList.add('selected');
+});
+// Priority picker click
+$('#priorityPicker').addEventListener('click', (e) => {
+  const opt = e.target.closest('.pri-opt');
+  if (!opt) return;
+  $$('#priorityPicker .pri-opt').forEach(p => p.classList.remove('selected'));
+  opt.classList.add('selected');
+});
+
+$('#saveCardBtn').addEventListener('click', () => {
+  const title = $('#cardTitleInput').value.trim();
+  if (!title) { toast('Title is required'); return; }
+  const selectedStatus = $('#statusPicker .picker-pill.selected')?.dataset.status || state.columns[0].id;
+  const selectedPriority = $('#priorityPicker .pri-opt.selected')?.dataset.p || 'P0';
+  const data = {
+    title,
+    script: $('#cardScriptInput').value,
+    treatment: $('#cardTreatmentInput').value,
+    hypothesis: $('#cardHypothesisInput').value,
+    assignee: $('#cardAssigneeInput').value,
+    due: $('#cardDueInput').value,
+    column: selectedStatus,
+    priority: selectedPriority,
+    labels: $$('#labelPicker .picker-pill.selected').map(el => el.dataset.label)
+  };
+  if (editingCardId) {
+    Object.assign(state.cards.find(c => c.id === editingCardId), data);
+    toast('Card updated');
+  } else {
+    state.cards.push({ id: id(), created: Date.now(), ...data });
+    toast('Card added');
+  }
+  save(); renderAll(); closeCardModal();
+});
+
+$('#deleteCardBtn').addEventListener('click', () => {
+  if (!editingCardId) return;
+  if (!confirm('Delete this card?')) return;
+  state.cards = state.cards.filter(c => c.id !== editingCardId);
+  save(); renderAll(); closeCardModal();
+  toast('Card deleted');
+});
+
+/* ============================================================
+   BOARD INTERACTIONS
+============================================================ */
+$('#board').addEventListener('click', (e) => {
+  if (handleInlineEdit(e)) return;
+  if (e.target.id === 'addColumn') {
+    const title = prompt('New column name:');
+    if (!title) return;
+    state.columns.push({ id: id(), title: title.trim(), color: randomColor() });
+    save(); renderAll();
+    return;
+  }
+  const colEl = e.target.closest('.column');
+  if (!colEl) return;
+  const colId = colEl.dataset.colId;
+  const actionBtn = e.target.closest('[data-action]');
+  if (!actionBtn) return;
+  const action = actionBtn.dataset.action;
+  if (action === 'add-card') openCardModal(null, { column: colId });
+  else if (action === 'rename-col') {
+    const col = state.columns.find(c => c.id === colId);
+    const t = prompt('Rename column', col.title);
+    if (t && t.trim()) { col.title = t.trim(); save(); renderAll(); }
+  } else if (action === 'delete-col') {
+    if (!confirm('Delete this column and all its cards?')) return;
+    state.columns = state.columns.filter(c => c.id !== colId);
+    state.cards = state.cards.filter(c => c.column !== colId);
+    save(); renderAll(); toast('Column deleted');
+  } else if (action === 'edit') openCardModal(actionBtn.closest('.card').dataset.cardId);
+  else if (action === 'carry') openCarryMenu(actionBtn.closest('.card').dataset.cardId, actionBtn);
+});
+
+$('#plannerGrid').addEventListener('click', (e) => {
+  const ev = e.target.closest('.month-event');
+  if (ev) { e.stopPropagation(); openCardModal(ev.dataset.cardId); return; }
+  const more = e.target.closest('.month-more');
+  if (more) { e.stopPropagation(); openCardModal(more.dataset.cardId); return; }
+  const cell = e.target.closest('.month-cell');
+  if (cell) openCardModal(null, { due: cell.dataset.date });
+});
+
+$('#prevWeek').addEventListener('click', () => { plannerWeekOffset--; renderPlanner(); });
+$('#nextWeek').addEventListener('click', () => { plannerWeekOffset++; renderPlanner(); });
+$('#todayBtn').addEventListener('click', () => { plannerWeekOffset = 0; renderPlanner(); });
+
+/* ============================================================
+   INLINE EDITS ON CARDS
+============================================================ */
+function handleInlineEdit(e) {
+  const target = e.target.closest('[data-inline]');
+  if (!target) return false;
+  const cardEl = target.closest('.card');
+  if (!cardEl) return false;
+  const cardId = cardEl.dataset.cardId;
+  const card = state.cards.find(c => c.id === cardId);
+  if (!card) return false;
+  const kind = target.dataset.inline;
+  e.stopPropagation();
+  if (kind === 'title')    startEditTitle(target, card);
+  if (kind === 'assignee') openAssigneeMenu(target, card);
+  if (kind === 'due')      startEditDue(target, card);
+  if (kind === 'labels')   openLabelPopover(target, card);
+  if (kind === 'priority') {
+    const pill = e.target.closest('.pri-pill');
+    if (pill) {
+      card.priority = pill.dataset.p;
+      save(); renderAll(); toast(`Priority set to ${pill.dataset.p}`);
+    }
+  }
+  return true;
+}
+
+function startEditTitle(el, card) {
+  el.contentEditable = 'true';
+  el.classList.add('editing');
+  const cardEl = el.closest('.card');
+  cardEl.draggable = false;
+  el.focus();
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges(); sel.addRange(range);
+  const finish = (commit) => {
+    el.removeEventListener('blur', onBlur);
+    el.removeEventListener('keydown', onKey);
+    el.contentEditable = 'false';
+    el.classList.remove('editing');
+    cardEl.draggable = true;
+    if (commit) {
+      const text = el.textContent.trim();
+      if (text && text !== card.title) { card.title = text; save(); toast('Title updated'); }
+      else el.textContent = card.title;
+    } else el.textContent = card.title;
+  };
+  const onBlur = () => finish(true);
+  const onKey = (ev) => {
+    if (ev.key === 'Enter') { ev.preventDefault(); el.blur(); }
+    if (ev.key === 'Escape') { ev.preventDefault(); finish(false); }
+  };
+  el.addEventListener('blur', onBlur);
+  el.addEventListener('keydown', onKey);
+}
+
+function startEditDue(el, card) {
+  const input = document.createElement('input');
+  input.type = 'date';
+  input.value = card.due || '';
+  input.className = 'inline-input date';
+  const cardEl = el.closest('.card');
+  cardEl.draggable = false;
+  el.replaceWith(input);
+  input.focus();
+  let done = false;
+  const commit = () => {
+    if (done) return; done = true;
+    cardEl.draggable = true;
+    card.due = input.value;
+    save(); renderAll();
+    toast(card.due ? `Due ${formatDate(card.due)}` : 'Due date cleared');
+  };
+  input.addEventListener('blur', commit);
+  input.addEventListener('change', commit);
+  input.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter') { ev.preventDefault(); input.blur(); }
+    if (ev.key === 'Escape') { ev.preventDefault(); done = true; cardEl.draggable = true; renderAll(); }
+  });
+}
+
+/* ASSIGNEE: dropdown popover */
+const assigneePopover = $('#assigneePopover');
+function renderAssigneeMenu(cardId) {
+  const card = state.cards.find(c => c.id === cardId);
+  if (!card) return;
+  function avatar(name) {
+    if (name === 'Agency') return `<span style="font-size:14px; width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center;">💼</span>`;
+    return `<span style="display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:${assigneeColor(name)}; color:#fff; font-size:10px; font-weight:700;">${escapeHtml(name[0])}</span>`;
+  }
+  assigneePopover.innerHTML = `
+    <div class="popover-head-row">
+      <span class="popover-header" style="margin: 0;">Assign to</span>
+      <button class="icon-btn popover-close" data-action="close" title="Close">✕</button>
+    </div>
+    <div class="menu-item team-item" data-name="">
+      <span style="color:var(--muted)">—</span>
+      <span>Unassigned</span>
+      ${card.assignee === '' || !card.assignee ? '<span style="margin-left:auto; color:var(--accent);">✓</span>' : ''}
+    </div>
+    ${state.team.map(name => `
+      <div class="menu-item team-item" data-name="${escapeHtml(name)}">
+        ${avatar(name)}
+        <span class="team-name">${escapeHtml(name)}</span>
+        ${card.assignee === name ? '<span class="team-check" style="margin-left:auto; color:var(--accent);">✓</span>' : ''}
+        <span class="team-actions">
+          <button class="icon-btn" data-action="rename" data-name="${escapeHtml(name)}" title="Rename">✎</button>
+          <button class="icon-btn" data-action="remove" data-name="${escapeHtml(name)}" title="Remove">✕</button>
+        </span>
+      </div>
+    `).join('')}
+    <div class="menu-divider"></div>
+    <div class="menu-item" data-action="add" style="color:#c2410c; font-weight:600;">
+      <span>+</span><span>Add team member</span>
+    </div>
+  `;
+  assigneePopover.dataset.cardId = cardId;
+}
+function openAssigneeMenu(anchor, card) {
+  renderAssigneeMenu(card.id);
+  const rect = anchor.getBoundingClientRect();
+  assigneePopover.style.top = (rect.bottom + window.scrollY + 4) + 'px';
+  assigneePopover.style.left = (rect.left + window.scrollX) + 'px';
+  assigneePopover.classList.add('active');
+}
+function closeAssigneeMenu() { assigneePopover.classList.remove('active'); }
+function assigneeColor(name) {
+  const palette = ['#3b82f6','#8b5cf6','#ec4899','#10b981','#f59e0b','#ef4444','#6366f1','#06b6d4'];
+  if (!name) return '#9ca3af';
+  let h = 0;
+  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return palette[h % palette.length];
+}
+assigneePopover.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const closeBtn = e.target.closest('[data-action="close"]');
+  if (closeBtn) { closeAssigneeMenu(); return; }
+  const cardId = assigneePopover.dataset.cardId;
+  const renameBtn = e.target.closest('[data-action="rename"]');
+  if (renameBtn) {
+    const oldName = renameBtn.dataset.name;
+    const newName = prompt(`Rename "${oldName}" to:`, oldName);
+    if (newName && newName.trim() && newName.trim() !== oldName) {
+      const trimmed = newName.trim();
+      const idx = state.team.indexOf(oldName);
+      if (idx >= 0) state.team[idx] = trimmed;
+      // Update all cards assigned to the old name
+      state.cards.forEach(c => { if (c.assignee === oldName) c.assignee = trimmed; });
+      save(); renderAll();
+      renderAssigneeMenu(cardId);
+      toast(`Renamed to ${trimmed}`);
+    }
+    return;
+  }
+  const removeBtn = e.target.closest('[data-action="remove"]');
+  if (removeBtn) {
+    const name = removeBtn.dataset.name;
+    if (!confirm(`Remove ${name} from the team? Cards assigned to them will be unassigned.`)) return;
+    state.team = state.team.filter(n => n !== name);
+    state.cards.forEach(c => { if (c.assignee === name) c.assignee = ''; });
+    save(); renderAll();
+    renderAssigneeMenu(cardId);
+    toast(`${name} removed`);
+    return;
+  }
+  const addBtn = e.target.closest('[data-action="add"]');
+  if (addBtn) {
+    const newName = prompt('New team member name:');
+    if (newName && newName.trim()) {
+      const trimmed = newName.trim();
+      if (!state.team.includes(trimmed)) {
+        state.team.push(trimmed);
+        save();
+        toast(`Added ${trimmed}`);
+      }
+      renderAssigneeMenu(cardId);
+    }
+    return;
+  }
+  const item = e.target.closest('.menu-item');
+  if (!item || !('name' in item.dataset)) return;
+  const card = state.cards.find(c => c.id === cardId);
+  if (!card) return;
+  card.assignee = item.dataset.name;
+  save(); renderAll(); closeAssigneeMenu();
+  toast(card.assignee ? `Assigned to ${card.assignee}` : 'Assignee cleared');
+});
+
+/* LABELS popover for cards */
+const labelPopover = $('#labelPopover');
+function openLabelPopover(anchor, card) {
+  labelPopover.innerHTML = `
+    <div class="popover-head-row">
+      <span class="popover-header" style="margin: 0;">Content type</span>
+      <button class="icon-btn popover-close" data-action="close" title="Close">✕</button>
+    </div>
+    <div class="popover-row">
+      ${state.labels.map(l => `
+        <span class="label-pill ${(card.labels||[]).includes(l.id) ? 'selected' : ''}"
+              data-label="${l.id}" style="background:${l.color}">${escapeHtml(l.name)}</span>
+      `).join('')}
+    </div>
+  `;
+  const rect = anchor.getBoundingClientRect();
+  labelPopover.style.top = (rect.bottom + window.scrollY + 4) + 'px';
+  labelPopover.style.left = (rect.left + window.scrollX) + 'px';
+  labelPopover.classList.add('active');
+  labelPopover.dataset.cardId = card.id;
+}
+function closeLabelPopover() { labelPopover.classList.remove('active'); }
+labelPopover.addEventListener('click', (e) => {
+  const closeBtn = e.target.closest('[data-action="close"]');
+  if (closeBtn) { e.stopPropagation(); closeLabelPopover(); return; }
+  const pill = e.target.closest('.label-pill');
+  if (!pill) return;
+  e.stopPropagation();
+  const cardId = labelPopover.dataset.cardId;
+  const card = state.cards.find(c => c.id === cardId);
+  if (!card) return;
+  const lid = pill.dataset.label;
+  card.labels = card.labels || [];
+  if (card.labels.includes(lid)) {
+    card.labels = card.labels.filter(x => x !== lid);
+    pill.classList.remove('selected');
+  } else {
+    card.labels.push(lid);
+    pill.classList.add('selected');
+  }
+  save(); renderAll();
+});
+
+/* Global click closes popovers */
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#labelPopover') && !e.target.closest('[data-inline="labels"]')) closeLabelPopover();
+  if (!e.target.closest('#assigneePopover') && !e.target.closest('[data-inline="assignee"]')) closeAssigneeMenu();
+  if (!e.target.closest('#carryMenu') && !e.target.closest('[data-action="carry"]')) closeCarryMenu();
+  if (!e.target.closest('#notifPanel') && !e.target.closest('#bellBtn')) closeNotifPanel();
+});
+
+/* ============================================================
+   CARRY FORWARD
+============================================================ */
+const carryMenu = $('#carryMenu');
+function openCarryMenu(cardId, anchor) {
+  const card = state.cards.find(c => c.id === cardId);
+  if (!card) return;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const opts = [
+    { label: 'Tomorrow', date: addDays(today, 1) },
+    { label: 'In 2 days', date: addDays(today, 2) },
+    { label: 'In 3 days', date: addDays(today, 3) },
+    { label: 'Next Monday', date: nextMonday(today) },
+    { label: 'Next week (same day)', date: addDays(today, 7) },
+    { label: 'In 2 weeks', date: addDays(today, 14) }
+  ];
+  const colItems = state.columns
+    .filter(c => c.id !== card.column)
+    .map(c => `<div class="menu-item" data-move-col="${c.id}"><span class="col-dot" style="background:${c.color}"></span> Move to <b>${escapeHtml(c.title)}</b></div>`).join('');
+  carryMenu.innerHTML = `
+    <div class="menu-header">Carry forward to…</div>
+    ${opts.map(o => `<div class="menu-item" data-date="${o.date.toISOString().slice(0,10)}"><span>📅</span> ${o.label} <span style="margin-left:auto; color:var(--muted); font-size:11px;">${formatDate(o.date.toISOString().slice(0,10))}</span></div>`).join('')}
+    <div class="menu-divider"></div>
+    <div class="menu-header">Or change status</div>
+    ${colItems}
+    <div class="menu-divider"></div>
+    <div class="menu-item" data-action="duplicate"><span>📋</span> Duplicate as new card</div>
+  `;
+  const rect = anchor.getBoundingClientRect();
+  carryMenu.style.top = (rect.bottom + window.scrollY + 4) + 'px';
+  carryMenu.style.left = Math.max(8, rect.right + window.scrollX - 230) + 'px';
+  carryMenu.classList.add('active');
+  carryMenu.dataset.cardId = cardId;
+}
+function closeCarryMenu() { carryMenu.classList.remove('active'); }
+carryMenu.addEventListener('click', (e) => {
+  const item = e.target.closest('.menu-item');
+  if (!item) return;
+  const cardId = carryMenu.dataset.cardId;
+  const card = state.cards.find(c => c.id === cardId);
+  if (!card) return;
+  if (item.dataset.date) {
+    card.due = item.dataset.date;
+    if (card.column === 'published') card.column = state.columns[0].id;
+    toast(`Carried forward to ${formatDate(item.dataset.date)}`);
+  } else if (item.dataset.moveCol) {
+    card.column = item.dataset.moveCol;
+    toast(`Moved to ${state.columns.find(c => c.id === item.dataset.moveCol).title}`);
+  } else if (item.dataset.action === 'duplicate') {
+    state.cards.push({ ...card, id: id(), title: card.title + ' (copy)', created: Date.now() });
+    toast('Duplicated');
+  }
+  save(); renderAll(); closeCarryMenu();
+});
+function addDays(d, n) { const out = new Date(d); out.setDate(out.getDate() + n); return out; }
+function nextMonday(d) {
+  const out = new Date(d);
+  const day = out.getDay();
+  const add = day === 1 ? 7 : ((1 - day + 7) % 7 || 7);
+  out.setDate(out.getDate() + add);
+  return out;
+}
+
+/* ============================================================
+   DRAG & DROP
+============================================================ */
+let dragCardId = null;
+function attachBoardDnD() {
+  $$('#board .card').forEach(el => {
+    el.addEventListener('dragstart', onDragStart);
+    el.addEventListener('dragend', onDragEnd);
+  });
+  $$('#board .cards').forEach(zone => {
+    zone.addEventListener('dragover', onDragOver);
+    zone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const colId = zone.dataset.colId;
+      if (!dragCardId || !colId) return;
+      const card = state.cards.find(c => c.id === dragCardId);
+      if (card) { card.column = colId; save(); renderAll(); }
+    });
+  });
+}
+function attachPlannerDnD() {
+  $$('#plannerGrid .month-event').forEach(el => {
+    el.addEventListener('dragstart', (e) => {
+      dragCardId = el.dataset.cardId;
+      el.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', dragCardId); } catch (_) {}
+      e.stopPropagation();
+    });
+    el.addEventListener('dragend', () => { el.classList.remove('dragging'); dragCardId = null; });
+  });
+  $$('#plannerGrid .month-cell').forEach(zone => {
+    zone.addEventListener('dragover', (e) => { if (dragCardId) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; } });
+    zone.addEventListener('drop', (e) => {
+      if (!dragCardId) return;
+      e.preventDefault();
+      const date = zone.dataset.date;
+      if (!date) return;
+      const card = state.cards.find(c => c.id === dragCardId);
+      if (card) { card.due = date; save(); renderAll(); toast(`Rescheduled to ${formatDate(date)}`); }
+    });
+  });
+}
+function onDragStart(e) {
+  dragCardId = e.currentTarget.dataset.cardId;
+  e.currentTarget.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+function onDragEnd(e) { e.currentTarget.classList.remove('dragging'); dragCardId = null; }
+function onDragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
+
+/* Column drag-and-drop (reorder) — dynamic-draggable pattern with explicit handle */
+let dragColId = null;
+function attachColumnDnD() {
+  $$('#board .column').forEach(el => {
+    const handle = el.querySelector('.col-drag-handle');
+    if (handle) {
+      handle.addEventListener('mousedown', () => { el.draggable = true; });
+      handle.addEventListener('touchstart', () => { el.draggable = true; }, { passive: true });
+    }
+    el.addEventListener('mouseup', () => { el.draggable = false; });
+    el.addEventListener('dragstart', (e) => {
+      if (!el.draggable) return;
+      if (e.target.closest('.card')) return;
+      dragColId = el.dataset.colId;
+      el.classList.add('column-dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', dragColId); } catch (_) {}
+    });
+    el.addEventListener('dragend', () => {
+      el.classList.remove('column-dragging');
+      $$('#board .column').forEach(c => c.classList.remove('col-drop-target'));
+      el.draggable = false;
+      dragColId = null;
+    });
+    el.addEventListener('dragover', (e) => {
+      if (!dragColId) return;
+      if (el.dataset.colId === dragColId) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      el.classList.add('col-drop-target');
+    });
+    el.addEventListener('dragleave', (e) => {
+      if (!dragColId) return;
+      if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+      el.classList.remove('col-drop-target');
+    });
+    el.addEventListener('drop', (e) => {
+      if (!dragColId) return;
+      const targetColId = el.dataset.colId;
+      if (targetColId === dragColId) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const fromIdx = state.columns.findIndex(c => c.id === dragColId);
+      const toIdx   = state.columns.findIndex(c => c.id === targetColId);
+      if (fromIdx < 0 || toIdx < 0) return;
+      const [moved] = state.columns.splice(fromIdx, 1);
+      state.columns.splice(toIdx, 0, moved);
+      save(); renderAll();
+      toast('Columns reordered');
+    });
+  });
+}
+
+/* ============================================================
+   NOTIFICATIONS
+============================================================ */
+function getNotifications() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const open = state.cards.filter(c => c.column !== 'published');
+  const todayList = open.filter(c => c.due && new Date(c.due).setHours(0,0,0,0) === today.getTime());
+  const overdueList = open.filter(c => c.due && new Date(c.due).setHours(0,0,0,0) < today.getTime());
+  const p0List = open.filter(c => c.priority === 'P0' && !todayList.includes(c) && !overdueList.includes(c));
+  return { todayList, overdueList, p0List };
+}
+function refreshNotifBadge() {
+  const { todayList, overdueList, p0List } = getNotifications();
+  const total = todayList.length + overdueList.length + p0List.length;
+  const badge = $('#bellBadge');
+  badge.textContent = total > 99 ? '99+' : total;
+  badge.classList.toggle('show', total > 0);
+}
+
+function renderNotifPanel() {
+  const { todayList, overdueList, p0List } = getNotifications();
+  const body = $('#notifBody');
+  if (!todayList.length && !overdueList.length && !p0List.length) {
+    body.innerHTML = `<div class="notif-empty">You're clear. No urgent tasks 🎉</div>`;
+    return;
+  }
+  function section(title, list, dotColor) {
+    if (!list.length) return '';
+    return `
+      <div class="notif-section">${title} (${list.length})</div>
+      ${list.map(c => `
+        <div class="notif-item" data-card-id="${c.id}">
+          <div class="notif-dot" style="background:${dotColor}"></div>
+          <div class="notif-body">
+            <div class="notif-card-title">${escapeHtml(c.title)}</div>
+            <div class="notif-meta">
+              ${c.assignee ? `<span>${assigneeEmoji(c.assignee)} ${escapeHtml(c.assignee)}</span>` : '<span style="color:#9ca3af">Unassigned</span>'}
+              ${c.due ? `<span>📅 ${formatDate(c.due)}</span>` : ''}
+              <span style="color:${state.priorityColors[c.priority||'P0']}; font-weight:700;">${c.priority||'P0'}</span>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    `;
+  }
+  body.innerHTML =
+    section('Overdue', overdueList, '#991b1b') +
+    section('Due today', todayList, '#ef4444') +
+    section('P0 (high priority)', p0List, state.priorityColors.P0);
+}
+
+const notifPanel = $('#notifPanel');
+$('#bellBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (notifPanel.classList.contains('active')) closeNotifPanel();
+  else { renderNotifPanel(); notifPanel.classList.add('active'); }
+});
+$('#closeNotif').addEventListener('click', closeNotifPanel);
+function closeNotifPanel() { notifPanel.classList.remove('active'); }
+$('#notifBody').addEventListener('click', (e) => {
+  const item = e.target.closest('.notif-item');
+  if (!item) return;
+  closeNotifPanel();
+  // Switch to boards view and open the card modal
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === 'boards'));
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-boards'));
+  currentView = 'boards';
+  openCardModal(item.dataset.cardId);
+});
+
+function digestText() {
+  const { todayList, overdueList, p0List } = getNotifications();
+  const lines = ['📋 *Creative Expansion Plan — Daily Digest*', ''];
+  function fmt(c) {
+    return `• ${c.title} — ${c.assignee || 'Unassigned'}${c.due ? ' (due ' + formatDate(c.due) + ')' : ''} [${c.priority||'P0'}]`;
+  }
+  if (overdueList.length) { lines.push(`*Overdue (${overdueList.length}):*`); overdueList.forEach(c => lines.push(fmt(c))); lines.push(''); }
+  if (todayList.length) { lines.push(`*Due today (${todayList.length}):*`); todayList.forEach(c => lines.push(fmt(c))); lines.push(''); }
+  if (p0List.length) { lines.push(`*P0 (${p0List.length}):*`); p0List.forEach(c => lines.push(fmt(c))); }
+  return lines.join('\n');
+}
+
+$('#emailDigest').addEventListener('click', () => {
+  const subject = encodeURIComponent('Creative Expansion Plan — Daily Digest');
+  const body = encodeURIComponent(digestText());
+  window.location.href = `mailto:?subject=${subject}&body=${body}`;
+});
+$('#copyDigest').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(digestText());
+    toast('Digest copied — paste into Slack');
+  } catch (e) {
+    toast('Copy failed — try the email digest instead');
+  }
+});
+
+/* ============================================================
+   EXPORT
+============================================================ */
+$('#exportBtn').addEventListener('click', () => {
+  const data = JSON.stringify(state, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `creative-plan-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 500);
+  toast('Exported as JSON');
+});
+
+/* ============================================================
+   MISC
+============================================================ */
+function randomColor() {
+  return COLOR_PALETTE[Math.floor(Math.random() * COLOR_PALETTE.length)];
+}
+
+// Initial render (from local cache), then sync with cloud
+renderAll();
+loadFromCloud().then(() => subscribeToCloud());
+</script>
+</body>
+</html>
